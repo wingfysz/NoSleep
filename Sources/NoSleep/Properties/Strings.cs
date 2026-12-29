@@ -106,7 +106,19 @@ namespace NoSleep.Properties
         internal static string TrayMenu_Autostart => Get("TrayMenu_Autostart");
         internal static string TrayMenu_RememberState => Get("TrayMenu_RememberState");
         internal static string TrayMenu_ConfigureApps => Get("TrayMenu_ConfigureApps");
+
+        internal static string TrayMenu_Disabled => Get("TrayMenu_Disabled");
         internal static string TrayMenu_Enabled => Get("TrayMenu_Enabled");
+        internal static string TrayMenu_EnabledWithCountdown => Get("TrayMenu_EnabledWithCountdown");
+
+        internal static string TrayMenu_Enable30 => Get("TrayMenu_Enable30");
+        internal static string TrayMenu_Enable60 => Get("TrayMenu_Enable60");
+        internal static string TrayMenu_Enable120 => Get("TrayMenu_Enable120");
+        internal static string TrayMenu_Enable300 => Get("TrayMenu_Enable300");
+        internal static string TrayMenu_Enable600 => Get("TrayMenu_Enable600");
+        internal static string TrayMenu_EnableInfinit => Get("TrayMenu_EnableInfinit");
+        internal static string TrayMenu_Disable => Get("TrayMenu_Disable");
+
         internal static string TrayMenu_KeepScreenOn => Get("TrayMenu_KeepScreenOn");
         internal static string TrayMenu_SleepModeClassic => Get("TrayMenu_SleepModeClassic");
         internal static string TrayMenu_SleepModeModern => Get("TrayMenu_SleepModeModern");

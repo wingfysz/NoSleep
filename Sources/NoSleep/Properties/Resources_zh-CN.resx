@@ -1,15 +1,64 @@
 <?xml version="1.0" encoding="utf-8"?>
 <root>
-  <!--
-    Microsoft ResX Schema
-
+  <!-- 
+    Microsoft ResX Schema 
+    
     Version 2.0
-
-    The primary goals of this format is to allow a simple XML format
-    that is mostly human readable. The generation and parsing of the
-    various data types are done through the TypeConverter classes
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
     associated with the data types.
-  -->
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
   <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
     <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
     <xsd:element name="root" msdata:IsDataSet="true">
@@ -114,7 +163,7 @@
     <value>合盖时阻止睡眠</value>
   </data>
   <data name="Tooltip_BlockLidSleep" xml:space="preserve">
-    <value>当 NoSleep 正在阻止睡眠时，合上盖子不会使设备进入睡眠。&#13;禁用或退出 NoSleep 时会恢复原来的盖子动作。</value>
+    <value>当 NoSleep 正在阻止睡眠时，合上盖子不会使设备进入睡眠。禁用或退出 NoSleep 时会恢复原来的盖子动作。</value>
   </data>
   <data name="TrayMenu_NoLidDetected" xml:space="preserve">
     <value>未检测到盖子</value>
@@ -205,5 +254,32 @@
   </data>
   <data name="Form_Title" xml:space="preserve">
     <value>配置监视的应用程序</value>
+  </data>
+  <data name="TrayMenu_Disabled" xml:space="preserve">
+    <value>未启用</value>
+  </data>
+  <data name="TrayMenu_EnabledWithCountdown" xml:space="preserve">
+    <value>已启用（剩余{0}分钟）</value>
+  </data>
+  <data name="TrayMenu_Enable30" xml:space="preserve">
+    <value>30分钟</value>
+  </data>
+  <data name="TrayMenu_Enable60" xml:space="preserve">
+    <value>60分钟</value>
+  </data>
+  <data name="TrayMenu_Enable120" xml:space="preserve">
+    <value>2小时</value>
+  </data>
+  <data name="TrayMenu_Enable300" xml:space="preserve">
+    <value>5小时</value>
+  </data>
+  <data name="TrayMenu_Enable600" xml:space="preserve">
+    <value>10小时</value>
+  </data>
+  <data name="TrayMenu_EnableInfinit" xml:space="preserve">
+    <value>无限</value>
+  </data>
+  <data name="TrayMenu_Disable" xml:space="preserve">
+    <value>停用</value>
   </data>
 </root>

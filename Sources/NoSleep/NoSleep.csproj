@@ -21,7 +21,7 @@
 
     <!-- Build options -->
     <OutputType>WinExe</OutputType>
-    <TargetFrameworks>net48;net8.0-windows;net10.0-windows</TargetFrameworks>
+    <TargetFramework>net48</TargetFramework>
     <UseWindowsForms>true</UseWindowsForms>
     <RootNamespace>NoSleep</RootNamespace>
     <ApplicationIcon>Martin-Berube-Food-Coffee-128.ico</ApplicationIcon>
@@ -59,15 +59,16 @@
     <Compile Include="PowerNotifications.cs" />
     <Compile Include="PowerPlatform.cs" />
     <Compile Include="Program.cs" />
-    <Compile Include="SleepController.cs" />
-    <Compile Include="Tools.cs" />
-    <Compile Include="TrayIcon.cs" />
-    <Compile Include="WinU.cs" />
     <Compile Include="Properties\Resources.Designer.cs">
       <DesignTime>True</DesignTime>
       <AutoGen>True</AutoGen>
       <DependentUpon>Resources.resx</DependentUpon>
     </Compile>
+    <Compile Include="SleepController.cs" />
+    <Compile Include="Tools.cs" />
+    <Compile Include="TrayIcon.cs" />
+    <Compile Include="TrayIcon_action.cs" />
+    <Compile Include="WinU.cs" />
     <Compile Include="Properties\Strings.cs">
       <DependentUpon>Resources.resx</DependentUpon>
     </Compile>
@@ -85,8 +86,8 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Properties\Resources.resx">
       <Generator>ResXFileCodeGenerator</Generator>
-      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
       <SubType>Designer</SubType>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
     </EmbeddedResource>
     <!-- Localized string resources are embedded into the main assembly (explicit LogicalName)
          instead of building satellite DLLs: the published artifact is the bare executable,

@@ -21,7 +21,23 @@ namespace NoSleep
             _monitor.AnyRunningChanged += (s, e) => Apply();
         }
 
-        public bool UserEnabled { get; private set; }
+        public bool Enabled { get; private set; }
+        private void SetEnabled(bool value) 
+        {
+            if (Enabled == value)
+                return;
+            Enabled = value;
+            UpdateMonitorGate();
+            Apply();
+        }
+
+        public int EnabledCountDownMinutes { get; private set; }
+        public void SetEnabledCountDownMinutes(int value)
+        {
+            // todo timer start/stop
+            EnabledCountDownMinutes = value;
+            SetEnabled(value != 0);
+        }
 
         public bool KeepScreenOn => _options.KeepDisplayOn;
 
@@ -33,7 +49,7 @@ namespace NoSleep
         public bool WatchingActive { get; private set; }
 
         /// <summary> Same formula as 1.5.x: enabled, and (not watching, or a watched app is running). </summary>
-        public bool EffectivePreventSleep => UserEnabled && (!WatchingActive || _monitor.AnyRunning);
+        public bool EffectivePreventSleep => Enabled && (!WatchingActive || _monitor.AnyRunning);
 
         /// <summary> True when the lid override is wanted but the power APIs refused it while
         /// prevention was active. </summary>
@@ -41,15 +57,6 @@ namespace NoSleep
 
         /// <summary> Raised on the UI thread after every state transition. </summary>
         public event EventHandler StateChanged;
-
-        public void SetUserEnabled(bool value)
-        {
-            if (UserEnabled == value)
-                return;
-            UserEnabled = value;
-            UpdateMonitorGate();
-            Apply();
-        }
 
         public void SetKeepScreenOn(bool value)
         {
@@ -89,7 +96,7 @@ namespace NoSleep
         /// user enabled AND watching active. Enabling therefore always evaluates optimistically
         /// (the monitor reports "running/unknown" while off) and the monitor's reconcile scan
         /// corrects the state shortly after. </summary>
-        private void UpdateMonitorGate() => _monitor.SetActive(UserEnabled && WatchingActive);
+        private void UpdateMonitorGate() => _monitor.SetActive(Enabled && WatchingActive);
 
         /// <summary> Re-evaluate the effective state and reconcile the backend. Idempotent. </summary>
         public void Apply()

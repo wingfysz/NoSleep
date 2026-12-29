@@ -50,6 +50,7 @@
     <Compile Include="ConfigureAppsForm.Designer.cs">
       <DependentUpon>ConfigureAppsForm.cs</DependentUpon>
     </Compile>
+    <Compile Include="CountdownTimer.cs" />
     <Compile Include="ExecutionStateBackend.cs" />
     <Compile Include="InputSimulator.cs" />
     <Compile Include="ISleepBackend.cs" />

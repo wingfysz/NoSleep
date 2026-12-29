@@ -12,13 +12,16 @@ namespace NoSleep
     {
         private readonly ISleepBackend _backend;
         private readonly AppMonitor _monitor;
+        private readonly CountdownTimer _countdownTimer;
         private readonly SleepOptions _options = new SleepOptions();
 
-        public SleepController(ISleepBackend backend, AppMonitor monitor)
+        public SleepController(ISleepBackend backend, AppMonitor monitor, CountdownTimer countdownTimer)
         {
             _backend = backend;
             _monitor = monitor;
+            _countdownTimer = countdownTimer;
             _monitor.AnyRunningChanged += (s, e) => Apply();
+            _countdownTimer = countdownTimer;
         }
 
         public bool Enabled { get; private set; }
@@ -113,6 +116,7 @@ namespace NoSleep
             _backend.Disarm();
             _backend.Dispose();
             _monitor.Dispose();
+            _countdownTimer.Dispose();
         }
     }
 }

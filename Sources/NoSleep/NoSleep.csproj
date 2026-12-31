@@ -69,6 +69,7 @@
     <Compile Include="Tools.cs" />
     <Compile Include="TrayIcon.cs" />
     <Compile Include="TrayIcon_action.cs" />
+    <Compile Include="TrayIcon_UI.cs" />
     <Compile Include="WinU.cs" />
     <Compile Include="Properties\Strings.cs">
       <DependentUpon>Resources.resx</DependentUpon>

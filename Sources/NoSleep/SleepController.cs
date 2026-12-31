@@ -19,47 +19,40 @@ namespace NoSleep
         {
             _backend = backend;
             _monitor = monitor;
-            _countdownTimer = countdownTimer;
             _monitor.AnyRunningChanged += (s, e) => Apply();
             _countdownTimer = countdownTimer;
+            _countdownTimer.Complete += (s, e) => UserEnable(false);
         }
 
-        public bool Enabled { get; private set; }
-        private void SetEnabled(bool value) 
+        #region User
+
+        private bool _userEnabled;
+
+        public void UserEnable(bool value)
         {
-            if (Enabled == value)
+            if (_userEnabled == value)
                 return;
-            Enabled = value;
-            UpdateMonitorGate();
+            _userEnabled = value;
+            _countdownTimer.Stop();
+            Apply();
+        }
+        
+        public void UserEnable(EnableTime value) 
+        {
+            _countdownTimer.Start(TimeSpan.FromMinutes((int)value));
+            _userEnabled = true;
             Apply();
         }
 
-        public int EnabledCountDownMinutes { get; private set; }
-        public void SetEnabledCountDownMinutes(int value)
-        {
-            // todo timer start/stop
-            EnabledCountDownMinutes = value;
-            SetEnabled(value != 0);
-        }
+        #endregion
+
+        #region Options
 
         public bool KeepScreenOn => _options.KeepDisplayOn;
 
         public bool BlockLidSleep => _options.BlockLidSleep;
 
         public ActivityMode Activity => _options.Activity;
-
-        /// <summary> Whether the apps-watching feature currently gates prevention (watching enabled AND list non-empty). </summary>
-        public bool WatchingActive { get; private set; }
-
-        /// <summary> Same formula as 1.5.x: enabled, and (not watching, or a watched app is running). </summary>
-        public bool EffectivePreventSleep => Enabled && (!WatchingActive || _monitor.AnyRunning);
-
-        /// <summary> True when the lid override is wanted but the power APIs refused it while
-        /// prevention was active. </summary>
-        public bool LidOverrideFailed => _backend.LidOverrideFailed;
-
-        /// <summary> Raised on the UI thread after every state transition. </summary>
-        public event EventHandler StateChanged;
 
         public void SetKeepScreenOn(bool value)
         {
@@ -84,22 +77,34 @@ namespace NoSleep
             _options.Activity = mode;
             Apply();
         }
+        
+        #endregion
 
-        /// <summary> Whether the watching feature should gate prevention; drives the monitor timer. </summary>
+        #region Monitor
+
+        /// <summary> Whether the apps-watching feature currently gates prevention (watching enabled AND list non-empty). </summary>
+        private bool _watchingActive;
+        public bool WatchingActive => _watchingActive;
+
         public void SetWatchingActive(bool value)
         {
-            if (WatchingActive == value)
+            if (_watchingActive == value)
                 return;
-            WatchingActive = value;
-            UpdateMonitorGate();
+            _watchingActive = value;
+            _monitor.SetActive(_watchingActive);
             Apply();
         }
 
-        /// <summary> The app scanner runs only while the whole chain is on:
-        /// user enabled AND watching active. Enabling therefore always evaluates optimistically
-        /// (the monitor reports "running/unknown" while off) and the monitor's reconcile scan
-        /// corrects the state shortly after. </summary>
-        private void UpdateMonitorGate() => _monitor.SetActive(Enabled && WatchingActive);
+        #endregion
+        
+        /// <summary> True when the lid override is wanted but the power APIs refused it while
+        /// prevention was active. </summary>
+        public bool LidOverrideFailed => _backend.LidOverrideFailed;
+        /// <summary> Same formula as 1.5.x: enabled, and (not watching, or a watched app is running). </summary>
+        public bool EffectivePreventSleep => _userEnabled || (WatchingActive && _monitor.AnyRunning);
+
+        /// <summary> Raised on the UI thread after every state transition. </summary>
+        public event EventHandler StateChanged;
 
         /// <summary> Re-evaluate the effective state and reconcile the backend. Idempotent. </summary>
         public void Apply()
